@@ -717,7 +717,7 @@ li {
 }
 
 .article-header > *:not(.eyebrow):not(h1),
-.article-section > *:not(h2):not(.statement-block):not(.math-display):not(.article-figure):not(.core-notation):not(.research-trail-list),
+.article-section > *:not(h2):not(.statement-block):not(.math-display):not(.article-figure):not(.core-notation):not(.research-trail-list):not(.table-wrap):not(.calc),
 .panel > *:not(h2):not(.trail-list),
 .feature-copy > *:not(h3):not(.meta),
 .trail-grid > div > *:not(h2):not(.eyebrow),
@@ -755,6 +755,231 @@ li {
 .footer-nav a:focus-visible,
 .footer-nav a[aria-current="page"] {
   border-color: rgba(70, 88, 67, 0.22);
+}
+
+/* Worldview inquiry: reading-length switch, tables, figure tools, formulas and the
+   hypothetical before-and-after example. Shared by the English and Estonian pages. */
+
+/* Keep in-article fragment targets clear of the sticky header. */
+.article [id] {
+  scroll-margin-top: 8rem;
+}
+
+@media (max-width: 720px) {
+  .article [id] {
+    scroll-margin-top: 14rem;
+  }
+}
+
+.reading-switch {
+  margin: 0 0 1.4rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: rgba(255, 252, 246, 0.66);
+  font-size: 0.97rem;
+}
+
+.reading-switch p {
+  margin: 0;
+}
+
+.reading-switch a {
+  font-weight: 600;
+}
+
+.table-wrap {
+  max-width: 100%;
+  margin: 1.1rem 0 1.3rem;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.data-table caption {
+  padding-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  border-bottom: 2px solid rgba(70, 88, 67, 0.28);
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+}
+
+.data-table tbody th {
+  font-weight: 600;
+}
+
+.article-figure .figure-link {
+  display: block;
+  border-radius: 0.5rem;
+}
+
+.figure-actions {
+  max-width: var(--content-width);
+  margin: 0.45rem auto 0;
+  font-size: 0.9rem;
+}
+
+.figure-labels {
+  max-width: var(--content-width);
+  margin: 0.7rem auto 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.figure-labels p {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.figure-labels ul {
+  margin: 0;
+}
+
+.math-display math {
+  font-size: 1.2em;
+}
+
+.formula-note {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.source-entry {
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.source-entry h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--heading-font);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.source-meta {
+  margin: 0 0 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.reference-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.reference-list li {
+  margin-bottom: 0.7rem;
+  padding-left: 1.4rem;
+  text-indent: -1.4rem;
+}
+
+.reference-list a,
+.source-entry a {
+  overflow-wrap: anywhere;
+}
+
+.calc {
+  max-width: var(--content-width);
+  margin: 1.2rem 0 1.4rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid rgba(70, 88, 67, 0.22);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.calc h3 {
+  margin-top: 0;
+}
+
+.calc fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: 0;
+}
+
+.calc legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.calc label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.calc input {
+  width: 7rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgba(70, 88, 67, 0.4);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.calc input:focus-visible,
+.calc button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 0.15rem;
+}
+
+.calc button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(70, 88, 67, 0.4);
+  border-radius: 999px;
+  background: rgba(235, 245, 232, 0.8);
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.calc button:hover {
+  background: rgba(220, 236, 216, 0.95);
+}
+
+.calc output {
+  display: block;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(235, 245, 232, 0.5);
+  line-height: 1.6;
+}
+
+.calc-note {
+  margin: 0.8rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
 }
 
 /* Design polish stays deliberately light: calmer spacing, steadier type, and quieter cards. */

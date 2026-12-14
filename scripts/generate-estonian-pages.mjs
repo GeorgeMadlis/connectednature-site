@@ -231,6 +231,7 @@ function navEt(current, depth = 0) {
             <a href="${prefix}posts/evidence-first-consensus-later.html">Tõendus kõigepealt, konsensus hiljem</a>
             <a href="${prefix}posts/ancient-traditions-quantum-field.html">Muistsed traditsioonid ja kvantväli</a>
             <a href="${prefix}posts/inquiry-to-procedure.html">Uurimusest protseduurini</a>
+            <a href="${prefix}posts/worldview-differences-short-answer.html">Kui suured on meie erimeelsused tegelikult?</a>
           </div>
         </div>
         <div class="nav-dropdown language-dropdown">
@@ -304,6 +305,7 @@ ${main}
         <a href="${prefix}posts/evidence-first-consensus-later.html">Tõendus kõigepealt, konsensus hiljem</a>
         <a href="${prefix}posts/ancient-traditions-quantum-field.html">Muistsed traditsioonid ja kvantväli</a>
         <a href="${prefix}posts/inquiry-to-procedure.html">Uurimusest protseduurini</a>
+        <a href="${prefix}posts/worldview-differences-short-answer.html">Kui suured on meie erimeelsused tegelikult?</a>
       </nav>
     </div>
   </footer>
@@ -371,7 +373,7 @@ function homePage() {
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">Esiletõstetud postitused</p>
-          <h2>Kuus uurimust seotuse, piiride, tõenduse ja tähenduse kohta</h2>
+          <h2>Seitse uurimust seotuse, piiride, tõenduse ja tähenduse kohta</h2>
           <p class="section-intro">Iga artikkel käsitleb algset väidet uuritava propositsioonina, mitte teesina, mida lihtsalt korrata.</p>
         </div>
 
@@ -381,6 +383,7 @@ function homePage() {
         ${featureCard("evidence-first-consensus-later", "Tõendus kõigepealt, konsensus hiljem", "Viies artikkel küsib, kas Maa süsteemide digitaalsed kaksikud, tehisintellekti agendid ja plokiahelapõhised päritolukirjed saavad muuta keskkonnajuhtimise üle peetavad erimeelsused paremini kontrollitavaks — mitte neid automaatselt lahendades, vaid dokumenteerides neid piisava rangusega, et nende struktuur muutuks nähtavaks, stabiilseks ja vaidlustatavaks.", "Kas Maa süsteemide digitaalsed kaksikud, tõendikogumid, plokiahelapõhised päritolukirjed ja tehisintellekti agendid saavad pakkuda praktilist taristut keskkonnaotsuste üle peetavate juhtimiskonfliktide rangemaks dokumenteerimiseks, väitmata, et nad suudavad neid automaatselt lahendada?", "Maa süsteemide digitaalsed kaksikud, tõendikogumid ja konfliktikogumid, agentne tehisintellekt, plokiahelapõhine päritolujälg, keskkonnajuhtimine, Eesti metsamajanduse vaidlus ja kliimamuutuse omistamise näide.", "Süntees, mis näitab, et digitaalsed kaksikud ei lahenda keskkonnajuhtimise üle peetavaid konflikte automaatselt, kuid võivad muuta erimeelsused struktureeritumaks, kontrollitavamaks ja ausamalt vaidlustatavaks.")}
         ${featureCard("ancient-traditions-quantum-field", "Kas muistsed traditsioonid kirjeldasid kvantvälja?", "Kolmas artikkel eristab tegelikku filosoofilist kõla ajalooliselt ja teaduslikult põhjendamata samasusväidetest.", "Iidsed traditsioonid olid juba kaardistanud ala, kuhu füüsika oli alles nüüd sisenemas.", "Kvantväljateooria, mõõtmine, muistsed allikad ja füüsikute kronoloogia.", "Süntees, mis säilitab tähendusliku seose, kuid välistab põhjendamatud tõestusnõuded.")}
         ${placeholderFeatureCard("inquiry-to-procedure", "Uurimusest protseduurini")}
+        ${worldviewDifferencesFeatureCard()}
       </div>
     </section>
 
@@ -423,6 +426,41 @@ function featureCard(slug, title, summary, statement, pathText, follows) {
             <div class="feature-tag-group">
               <p class="feature-tag-label">Mis järgneb</p>
               <p>${follows}</p>
+            </div>
+          </div>
+        </article>`;
+}
+
+function worldviewDifferencesFeatureCard() {
+  // Kept in step with the manually maintained card in site/et/index.html.
+  return `<article class="feature-card">
+          <div class="feature-copy">
+            <p class="meta">Avalik kokkuvõte</p>
+            <h3><a href="posts/worldview-differences-short-answer.html">Kui suured on meie erimeelsused tegelikult?</a></h3>
+            <p>
+              Seitsmes artikkel küsib, kui suur osa maailmavaadete vahelisest kaugusest peitub
+              selles, mida inimesed usuvad, ja kui suur osa selles, kuidas need uskumused sõnadeks
+              kokku surutakse ja kuidas kuulajad need uuesti üles ehitavad. See selgitab, miks
+              inimesed võivad eksida nii üksmeele kui ka erimeelsuse hindamisel ja miks keegi ei
+              oska sellele veel protsenti panna.
+            </p>
+            <p>
+              <a href="posts/worldview-differences.html">Loe täielikku uurimust</a>, kus on mudel,
+              hüpoteesid, kavandatud katse ja viis salvestist Eesti avalikust arutelust.
+            </p>
+          </div>
+          <div class="feature-tags" aria-label="Postituse struktuur">
+            <div class="feature-tag-group">
+              <p class="feature-tag-label">Uurimisküsimus</p>
+              <p>Kui suur osa täheldatud erimeelsusest peegeldab teadmisi, väärtusi ja põhjuslikke uskumusi ning kui suur osa abstraktsiooni ja rekonstrueerimist?</p>
+            </div>
+            <div class="feature-tag-group">
+              <p class="feature-tag-label">Uurimistee</p>
+              <p>Eelarve võrdluspunktid, mõistegraafid, taseme, haru ja mõõtme mittevastavused, viis salvestist ning uuringud tajutud erinevustest.</p>
+            </div>
+            <div class="feature-tag-group">
+              <p class="feature-tag-label">Mis järgneb</p>
+              <p>Protsenti veel ei ole: kavandatud katse ja täpsustamise kolm võimalikku tulemust.</p>
             </div>
           </div>
         </article>`;
