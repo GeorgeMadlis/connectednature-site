@@ -186,7 +186,8 @@ img {
 .nav-dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 0.4rem);
+  /* Flush with the toggle so the pointer never crosses a gap that closes the menu. */
+  top: 100%;
   right: 0;
   background: var(--bg);
   border: 1px solid rgba(70, 88, 67, 0.18);
@@ -1060,6 +1061,28 @@ li {
   .site-nav,
   .footer-nav {
     gap: 0.5rem 0.85rem;
+  }
+
+  /* On narrow screens each menu spans the nav width directly below its toggle,
+     so long labels wrap inside the viewport instead of running off-screen. */
+  .site-nav {
+    position: relative;
+  }
+
+  .nav-dropdown {
+    position: static;
+  }
+
+  .nav-dropdown-menu {
+    top: auto;
+    left: 0;
+    right: 0;
+    min-width: 0;
+  }
+
+  .nav-dropdown-menu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 

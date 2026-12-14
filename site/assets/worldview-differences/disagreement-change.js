@@ -9,7 +9,14 @@
 
   var MESSAGES = {
     en: {
-      invalid: "Enter two numbers from 0 to 100.",
+      fields: { before: "Before discussion", after: "After discussion" },
+      empty: function (f) { return f + ": enter a score. Use a whole number from 0 to 100."; },
+      notNumber: function (f) { return f + ": that is not a number. Use a whole number from 0 to 100."; },
+      fractional: function (f) {
+        return f + ": use a whole number from 0 to 100, such as 55. Decimal scores are not " +
+          "accepted, because the example works in whole points and will not round your entry.";
+      },
+      range: function (f) { return f + ": the score must be a whole number from 0 to 100."; },
       decrease: function (p, a, b, pct) {
         return "Perceived disagreement fell by " + p + " " + (p === "1" ? "point" : "points") +
           ", from " + a + " to " + b + ". That is a relative reduction of " + pct + "%.";
@@ -32,7 +39,14 @@
         "the original disagreement came from miscommunication."
     },
     et: {
-      invalid: "Sisesta kaks arvu vahemikus 0–100.",
+      fields: { before: "Enne arutelu", after: "Pärast arutelu" },
+      empty: function (f) { return f + ": sisesta hinne. Kasuta täisarvu vahemikus 0–100."; },
+      notNumber: function (f) { return f + ": see ei ole arv. Kasuta täisarvu vahemikus 0–100."; },
+      fractional: function (f) {
+        return f + ": kasuta täisarvu vahemikus 0–100, näiteks 55. Komakohaga hindeid ei " +
+          "arvestata, sest näide kasutab täispunkte ega ümarda sisestatud väärtust.";
+      },
+      range: function (f) { return f + ": hinne peab olema täisarv vahemikus 0–100."; },
       decrease: function (p, a, b, pct) {
         return "Tajutud erimeelsus vähenes " + p + " punkti võrra (algväärtus " + a +
           ", lõppväärtus " + b + "). Suhteline vähenemine on " + pct + "%.";
@@ -56,12 +70,23 @@
     }
   };
 
+  /*
+    Scores must be whole numbers from 0 to 100. Fractional entries are rejected with a message,
+    never rounded: with a starting score such as 0.01, a relative change would be dominated by
+    an invisible fraction of a point.
+    Returns { value: number } or { error: "empty" | "notNumber" | "fractional" | "range" }.
+  */
   function parseScore(input) {
-    var raw = String(input.value).trim().replace(",", ".");
-    if (raw === "") return NaN;
-    var value = Number(raw);
-    if (!isFinite(value) || value < 0 || value > 100) return NaN;
-    return value;
+    var raw = String(input.value).trim();
+    if (raw === "") {
+      return { error: input.validity && input.validity.badInput ? "notNumber" : "empty" };
+    }
+    if (!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(raw)) return { error: "notNumber" };
+    var value = Number(raw.replace(",", "."));
+    if (!isFinite(value)) return { error: "notNumber" };
+    if (Math.floor(value) !== value) return { error: "fractional" };
+    if (value < 0 || value > 100) return { error: "range" };
+    return { value: value };
   }
 
   function describe(before, after, lang) {
@@ -99,10 +124,13 @@
       var before = parseScore(beforeInput);
       var after = parseScore(afterInput);
       var m = MESSAGES[lang] || MESSAGES.en;
-      var valid = !isNaN(before) && !isNaN(after);
-      beforeInput.setAttribute("aria-invalid", String(isNaN(before)));
-      afterInput.setAttribute("aria-invalid", String(isNaN(after)));
-      output.textContent = valid ? describe(before, after, lang) : m.invalid;
+      var problems = [];
+      if (before.error) problems.push(m[before.error](m.fields.before));
+      if (after.error) problems.push(m[after.error](m.fields.after));
+      beforeInput.setAttribute("aria-invalid", String(Boolean(before.error)));
+      afterInput.setAttribute("aria-invalid", String(Boolean(after.error)));
+      output.textContent = problems.length ? problems.join(" ") :
+        describe(before.value, after.value, lang);
     }
 
     form.addEventListener("submit", function (event) {
@@ -129,6 +157,6 @@
   }
 
   if (typeof window !== "undefined") {
-    window.ConnectedNatureDisagreementExample = { describe: describe };
+    window.ConnectedNatureDisagreementExample = { describe: describe, parseScore: parseScore };
   }
 })();
